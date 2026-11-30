@@ -1,0 +1,34 @@
+<div class="flex flex-col gap-1.5">
+  <label class="text-sm font-medium text-slate-200">
+    {{ label() }}
+  </label>
+
+  @if (loading()) {
+    <div
+      class="h-10 w-full animate-pulse rounded-lg border border-slate-700 bg-slate-800/80 px-3 flex items-center text-xs text-slate-400"
+      aria-live="polite"
+    >
+      Cargando opciones...
+    </div>
+  } @else {
+    <select
+      [class]="selectClasses()"
+      [disabled]="isBlocked()"
+      [value]="value() ?? ''"
+      (change)="onValueChange($event)"
+    >
+      <option value="" disabled [selected]="value() === null">
+        {{ placeholder() }}
+      </option>
+
+      @for (option of options(); track option.value) {
+        <option
+          [value]="option.value"
+          [selected]="value() === option.value"
+        >
+          {{ option.label }}
+        </option>
+      }
+    </select>
+  }
+</div>

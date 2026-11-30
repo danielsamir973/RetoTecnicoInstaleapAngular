@@ -1,0 +1,80 @@
+<div class="w-full overflow-x-auto rounded-xl border border-slate-700 bg-slate-900/80">
+  @if (errorMessage(); as errMsg) {
+    <div
+      class="p-6 text-center text-sm text-rose-300 bg-rose-950/30"
+      role="alert"
+    >
+      <p class="font-semibold">Error al cargar los datos</p>
+      <p class="mt-1 text-rose-200/80">{{ errMsg }}</p>
+    </div>
+  } @else if (loading()) {
+    <table class="min-w-full divide-y divide-slate-800 text-left text-sm">
+      <thead class="bg-slate-800/70 text-xs uppercase tracking-wider text-slate-300">
+        <tr>
+          @for (col of columns(); track col.key) {
+            <th class="px-4 py-3">{{ col.header }}</th>
+          }
+          <th class="px-4 py-3 text-right">Acciones</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-800">
+        @for (sk of skeletonRows; track sk) {
+          <tr class="animate-pulse">
+            @for (col of columns(); track col.key) {
+              <td class="px-4 py-3">
+                <div class="h-4 w-24 rounded bg-slate-700"></div>
+              </td>
+            }
+            <td class="px-4 py-3 text-right">
+              <div class="ml-auto h-6 w-20 rounded bg-slate-700"></div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else if (rows().length === 0) {
+    <div class="p-8 text-center text-sm text-slate-400">
+      {{ emptyMessage() }}
+    </div>
+  } @else {
+    <table class="min-w-full divide-y divide-slate-800 text-left text-sm text-slate-200">
+      <thead class="bg-slate-800/80 text-xs uppercase tracking-wider text-slate-300">
+        <tr>
+          @for (col of columns(); track col.key) {
+            <th class="px-4 py-3">{{ col.header }}</th>
+          }
+          <th class="px-4 py-3 text-right">Acciones</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-800">
+        @for (row of rows(); track $index) {
+          <tr class="hover:bg-slate-800/40 transition-colors">
+            @for (col of columns(); track col.key) {
+              <td class="px-4 py-3 whitespace-nowrap">
+                {{ getCellValue(row, col.key) }}
+              </td>
+            }
+            <td class="px-4 py-3 whitespace-nowrap text-right">
+              <div class="inline-flex items-center gap-2">
+                <button
+                  type="button"
+                  (click)="onView(row)"
+                  class="rounded-md bg-emerald-600/20 border border-emerald-500/40 px-2.5 py-1 text-xs font-medium text-emerald-300 hover:bg-emerald-600/30 transition-colors cursor-pointer"
+                >
+                  Ver
+                </button>
+                <button
+                  type="button"
+                  (click)="onDelete(row)"
+                  class="rounded-md bg-rose-600/20 border border-rose-500/40 px-2.5 py-1 text-xs font-medium text-rose-300 hover:bg-rose-600/30 transition-colors cursor-pointer"
+                >
+                  Eliminar
+                </button>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
