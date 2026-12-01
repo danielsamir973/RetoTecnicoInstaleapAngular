@@ -14,3 +14,17 @@
 
 ### Retos y soluciones
 - *Pendiente de registrar cualquier incidencia específica al ejecutar `ng build ui-lib` o `git push`.*
+## Día 2 — Componentes `ui-select` y `ui-table` Genérica + Public API
+
+### Decisiones de diseño
+- Se implementó `<ui-select>` con `model<string | null>(null)` para soportar enlace bidireccional (`[(value)]`) y `output<SelectOption>()` para notificar la selección completa.
+- Se diseñó `<ui-table>` como componente genérico (`<T extends object>`) para desacoplar la presentación de los modelos de dominio (`Character`, `Episode`, `Location`) y emitir acciones (`view` / `delete`) hacia el componente padre.
+- Se contemplaron explícitamente los estados de error, carga con skeleton rows y vacío, priorizando el mensaje de error si ocurre un fallo.
+
+### Registro de uso de IA (Día 2)
+- **Prompt / Solicitud:** Implementación de `<ui-select>` y `<ui-table>` genérica usando Signals API, `OnPush`, JSDoc y cero `any`.
+- **Qué se aceptó y por qué:** El uso de `model()` para sincronizar el valor seleccionado, la emisión tipada de `TableAction<T>` y el acceso seguro a propiedades de objetos genéricos sin recurrir a `any`.
+- **Qué se modificó / revisó:** Ajustar los nombres de archivo según la generación del CLI y verificar que todo quedara reexportado desde `projects/ui-lib/src/public-api.ts`.
+
+### Retos y soluciones
+- En `<ui-table>`, al recibir un tipo genérico `T`, TypeScript exige evitar accesos inseguros o `any`; se resolvió tipando el registro como `Record<string, unknown>` al leer celdas y formateando valores de forma segura.
