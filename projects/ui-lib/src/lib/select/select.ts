@@ -54,13 +54,13 @@ export class Select {
   /** Clases visuales del elemento `<select>` según estado. */
   protected readonly selectClasses = computed(() => {
     const base =
-      'w-full rounded-lg border px-3 py-2 text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-400';
+      'w-full rounded-lg border px-3 py-2 text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-portal-400';
 
     if (this.isBlocked()) {
       return `${base} border-slate-700 bg-slate-800/70 text-slate-400 cursor-not-allowed`;
     }
 
-    return `${base} border-slate-600 bg-slate-900 text-slate-100 hover:border-emerald-500 cursor-pointer`;
+    return `${base} border-slate-600 bg-slate-900 text-slate-100 hover:border-portal-500 cursor-pointer`;
   });
 
   /**

@@ -58,7 +58,7 @@ export class Button {
 
     const variantMap: Record<ButtonVariant, string> = {
       primary:
-        'bg-emerald-600 text-white hover:bg-emerald-500 focus:ring-emerald-400',
+        'bg-portal-600 text-white hover:bg-portal-500 focus:ring-portal-400',
       secondary:
         'bg-slate-700 text-slate-100 hover:bg-slate-600 focus:ring-slate-400',
       danger:

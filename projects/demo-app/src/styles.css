@@ -1,5 +1,15 @@
-/* You can add global styles to this file, and also import other style files */
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Atmósfera de laboratorio: oscuro con un resplandor verde de portal arriba */
+body {
+  @apply font-sans text-slate-100;
+  background-color: #020617;
+  background-image: radial-gradient(
+    ellipse 80% 40% at 50% -10%,
+    rgba(151, 206, 76, 0.18),
+    transparent
+  );
+  background-attachment: fixed;
+}
