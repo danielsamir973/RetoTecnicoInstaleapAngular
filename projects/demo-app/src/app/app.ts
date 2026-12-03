@@ -5,6 +5,7 @@ import {
   OnInit,
   signal,
 } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import {
   Button,
   Card,
@@ -28,9 +29,9 @@ import { ExplorerStateService } from './services/explorer-state.service';
  * con el servicio de estado reactivo de la Rick and Morty API.
  */
 @Component({
-  selector: 'ui-root',
+  selector: 'app-root',
   standalone: true,
-  imports: [Button, Card, Select, Table],
+  imports: [Button, Card, Select, Table, DatePipe],
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -86,6 +87,7 @@ export class App implements OnInit {
       this.state.openDetail(event.row);
     } else if (event.action === 'delete') {
       this.pendingDeleteItem.set(event.row);
+      this.state.registerAction(`Solicitud de eliminar: ${event.row.name}`);
     }
   }
 
@@ -98,9 +100,7 @@ export class App implements OnInit {
       return;
     }
 
-    this.state.rows.update((currentRows) =>
-      currentRows.filter((item) => item.id !== target.id)
-    );
+    this.state.removeItem(target);
     this.pendingDeleteItem.set(null);
   }
 
@@ -109,12 +109,14 @@ export class App implements OnInit {
    */
   public cancelDelete(): void {
     this.pendingDeleteItem.set(null);
+    this.state.registerAction('Eliminación cancelada');
   }
 
   /**
    * Recarga manualmente los datos del recurso y filtro actuales.
    */
   public reloadCurrentView(): void {
+    this.state.registerAction('Datos actualizados manualmente');
     this.state.fetchResources();
   }
 

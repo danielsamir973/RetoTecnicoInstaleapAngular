@@ -64,3 +64,13 @@ export interface ApiPaginatedResponse<T> {
 
 /** Unión de cualquiera de los tres modelos principales del explorador. */
 export type ExplorerItem = Character | Episode | Location;
+
+/** Entrada del historial de acciones que se muestra al final de la página. */
+export interface ActionLogEntry {
+  /** Identificador incremental, usado como clave de seguimiento en `@for`. */
+  id: number;
+  /** Momento exacto en que ocurrió la acción. */
+  timestamp: Date;
+  /** Descripción legible de la acción del usuario. */
+  message: string;
+}
