@@ -40,7 +40,7 @@
       "schematics": {},
       "root": "projects/demo-app",
       "sourceRoot": "projects/demo-app/src",
-      "prefix": "ui",
+      "prefix": "app",
       "architect": {
         "build": {
           "builder": "@angular/build:application",
@@ -53,15 +53,9 @@
                 "input": "projects/demo-app/public"
               }
             ],
-            "styles": ["projects/demo-app/src/styles.css"],
-            "server": "projects/demo-app/src/main.server.ts",
-            "outputMode": "server",
-            "security": {
-              "allowedHosts": []
-            },
-            "ssr": {
-              "entry": "projects/demo-app/src/server.ts"
-            }
+            "styles": [
+              "projects/demo-app/src/styles.css"
+            ]
           },
           "configurations": {
             "production": {
@@ -77,7 +71,15 @@
                   "maximumError": "8kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": true
+                },
+                "fonts": false
+              }
             },
             "development": {
               "optimization": false,
