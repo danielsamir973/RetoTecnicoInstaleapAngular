@@ -17,7 +17,7 @@
       [value]="value() ?? ''"
       (change)="onValueChange($event)"
     >
-      <option value="" disabled [selected]="value() === null">
+      <option value="" [selected]="value() === null">
         {{ placeholder() }}
       </option>
 
