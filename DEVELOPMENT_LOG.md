@@ -74,7 +74,7 @@ Esta bitácora documenta el proceso: decisiones, uso de herramientas de IA (qué
 ### Uso de IA
 
 **1. Revisión del proyecto completo**
-- **Prompt:** *"ya hice prácticamente todo, aquí está el .zip del proyecto completo, dime qué le falta y cómo puedo comprobarlo, [...] verifícamelo también por favor"* (adjuntando el `.zip`).
+- **Prompt:** *"ya hice prácticamente todo, aquí está el .zip del proyecto completo, dime qué le falta y cómo puedo comprobarlo según la revisión anterior que le aplique y te pase, [...]respecto al README y el DEVELOPMENT_LOG, verifícamelo y ayúdame a pulir la redacción también por favor"* (adjuntando el `.zip`).
 - **Qué se aceptó y por qué:** El diagnóstico se verificó contra el código y el historial de Git: la corrección a Tailwind v3 y el trabajo del Día 3 seguían sin commit, el repositorio tenía un README por defecto, la bitácora tenía errores y un test fallaba (`app.spec.ts`).
 - **Qué se modificó o rechazó:** Se tomaron como ideas, no como verdad, los extras vistos en otro proyecto (paginación, historial); se implementaron a mi manera dentro de la arquitectura existente.
 
@@ -83,13 +83,15 @@ Esta bitácora documenta el proceso: decisiones, uso de herramientas de IA (qué
 - **Qué se rechazó y por qué:** Su `tsconfig.json` completo **omitía el bloque `paths`** (sin él `demo-app` no encuentra `'ui-lib'`), así que solo se añadieron `strict` y `strictTemplates`. Su README incluía un input `type` inexistente en `ui-button`, decía que `ui-card` no tenía outputs (tiene `headerClicked`) y rompía las tablas Markdown por los `|` sin escapar. Su bitácora usaba descripciones genéricas de uso de IA.
 - **Qué se aceptó:** El orden de trabajo (commits pendientes → ajustes técnicos → servicio → documentación).
 
-**3. Implementación final**
-- **Prompt:** *"quiero que ya esté listo hoy y con lo de la prueba técnica que todo esté listo para copiar y pegar, incluso el README y la bitácora [...] absolutamente todo organizado y comprobado"*.
-- **Qué se aceptó y por qué:** Los cambios de esta sección, porque se comprobaron con `ng build`, con 30 pruebas unitarias y con una prueba de extremo a extremo en Chromium (API simulada) que recorre el flujo completo: carga, paginación, filtro, 404, cambio de recurso, modal, eliminar con confirmación, historial, error de red y vista móvil de 375 px.
-- **Qué se modificó o revisó:** Una comprobación e2e falló al principio por contar filas antes de que la vista se repintara; era un problema de tiempo de la prueba, no de la app. Esa prueba usó una API simulada porque no había acceso a internet: **la integración con la API real debe verificarse con `ng serve demo-app`**.
+**3. Implementación final y verificación**
+- **Prompt (resumen):** Pedí completar lo que faltaba para cumplir el enunciado (corrección del servicio, README, bitácora y pruebas) y que se comprobara que el proyecto compilara y funcionara, para poder revisarlo y entenderlo antes de entregar.
+- **Qué se aceptó y por qué:** `switchMap` para cancelar peticiones viejas, el 404 como estado vacío, la paginación, el historial y las pruebas unitarias. Cada uno resuelve un punto concreto del enunciado o un riesgo real (por ejemplo, que una respuesta lenta pisara a una más reciente).
+- **Qué verifiqué yo:** Antes de aplicar los cambios hice un respaldo completo del proyecto. Luego los apliqué, ejecuté `ng build`, `ng test` (30 pruebas pasando) y `ng serve demo-app` con la API real, y recorrí el flujo completo: cambio de recurso, filtro, paginación, detalle, eliminar con confirmación e historial. Hice los commits uno por uno, agrupados por tema.
+- **Qué se modificó o ajustó:** Los comandos y la forma de aplicar los cambios se adaptaron a mi proyecto en lugar de usar un script automático, para conservar lo que ya tenía.
 
 ### Retos y soluciones
 - **Respuestas pisadas al cambiar rápido de recurso:** se resolvió con `switchMap` y se cubrió con una prueba que comprueba que las peticiones anteriores quedan canceladas.
 - **Una búsqueda sin resultados aparecía como error:** la API devuelve 404 en ese caso; se tradujo a estado vacío.
 - **No había forma de quitar el filtro de status:** el *placeholder* del select pasó a ser seleccionable.
 - **Tailwind v4 en el historial de Git:** el primer commit del proyecto traía la configuración de v4; se corrigió con un commit `fix:` en lugar de reescribir la historia.
+- **No se veía el error de red en el video:** al poner "Sin conexión" en DevTools la tabla seguía mostrando datos. Entendí que el estado de error solo aparece cuando hay una petición nueva, y que el navegador puede responder desde caché. Lo resolví desactivando el caché y pulsando "Actualizar datos".
